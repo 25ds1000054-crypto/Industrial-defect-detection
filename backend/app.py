@@ -5,7 +5,7 @@ import os
 import numpy as np
 from PIL import Image
 
-from backend.inference import load_models, predict, CLASS_NAMES
+from inference import load_models, predict, CLASS_NAMES
 
 # --------------------------------------------------
 # Page configuration
