@@ -1,0 +1,59 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Industrial Defect Detection</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <header>
+        <h1>Industrial Surface Defect Detection</h1>
+        <p>AI-powered pixel-level defect inspection</p>
+    </header>
+
+    <main>
+        <section class="upload-card">
+            <h2>Upload Surface Image</h2>
+
+            <input
+                type="file"
+                id="imageInput"
+                accept="image/png, image/jpeg, image/bmp"
+            >
+
+            <div class="preview-container">
+                <img id="originalPreview" alt="Selected image preview">
+            </div>
+
+            <button id="predictButton" disabled>
+                Predict Defects
+            </button>
+
+            <p id="status"></p>
+        </section>
+
+        <section id="resultsSection" hidden>
+
+            <h2>Detection Results</h2>
+
+            <div id="summaryCards" class="summary-grid"></div>
+
+            <h2>Segmentation Masks</h2>
+
+            <div id="maskResults" class="mask-grid"></div>
+
+            <h2>Combined Defect Overlay</h2>
+
+            <div class="overlay-container">
+                <canvas id="overlayCanvas"></canvas>
+            </div>
+
+        </section>
+    </main>
+
+    <script src="script.js"></script>
+</body>
+</html>

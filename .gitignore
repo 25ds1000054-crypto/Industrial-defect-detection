@@ -1,0 +1,13 @@
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.env
+.streamlit/secrets.toml
+
+.ipynb_checkpoints/
+.DS_Store
+
+test_image.jpg
+predicted_masks.npz
+*.log
