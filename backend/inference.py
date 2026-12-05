@@ -8,7 +8,7 @@ from torchvision import transforms
 
 from pathlib import Path
 
-from backend.model_architectures import create_models
+from model_architectures import create_models
 
 
 # Configuration
