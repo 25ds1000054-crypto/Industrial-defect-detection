@@ -14,7 +14,7 @@ import numpy as np
 
 from fastapi.staticfiles import StaticFiles
 
-from backend.inference import load_models, predict
+from inference import load_models, predict
 
 from fastapi.middleware.cors import CORSMiddleware
 
