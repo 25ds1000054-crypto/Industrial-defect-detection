@@ -1,0 +1,36 @@
+
+name: Streamlit App Health Check
+
+on:
+  schedule:
+    - cron: "17 */6 * * *"
+
+  workflow_dispatch:
+
+jobs:
+  health-check:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Check Streamlit application
+        run: |
+          URL="https://industrial-defect-detection-iszsjafxdcgdgmmbmajrp2.streamlit.app/"
+
+          echo "Checking Streamlit application..."
+
+          STATUS=$(curl -L \
+            --silent \
+            --show-error \
+            --output /dev/null \
+            --write-out "%{http_code}" \
+            --max-time 60 \
+            "$URL")
+
+          echo "HTTP Status: $STATUS"
+
+          if [ "$STATUS" -ge 200 ] && [ "$STATUS" -lt 400 ]; then
+            echo "Health check request successful."
+          else
+            echo "Health check failed."
+            exit 1
+          fi
