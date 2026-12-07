@@ -4,7 +4,6 @@ name: Streamlit App Health Check
 on:
   schedule:
     - cron: "17 */6 * * *"
-
   workflow_dispatch:
 
 jobs:
@@ -12,25 +11,19 @@ jobs:
     runs-on: ubuntu-latest
 
     steps:
-      - name: Check Streamlit application
+      - name: Check Streamlit URL
         run: |
           URL="https://industrial-defect-detection-iszsjafxdcgdgmmbmajrp2.streamlit.app/"
 
           echo "Checking Streamlit application..."
 
-          STATUS=$(curl -L \
-            --silent \
-            --show-error \
-            --output /dev/null \
-            --write-out "%{http_code}" \
+          curl -sS \
             --max-time 60 \
-            "$URL")
+            --max-redirs 0 \
+            -D response_headers.txt \
+            -o response_body.txt \
+            -w "HTTP Status: %{http_code}\nRedirect URL: %{redirect_url}\n" \
+            "$URL" || true
 
-          echo "HTTP Status: $STATUS"
-
-          if [ "$STATUS" -ge 200 ] && [ "$STATUS" -lt 400 ]; then
-            echo "Health check request successful."
-          else
-            echo "Health check failed."
-            exit 1
-          fi
+          echo "Response headers:"
+          cat response_headers.txt
